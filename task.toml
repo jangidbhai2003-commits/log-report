@@ -1,0 +1,32 @@
+artifacts = ["/app/report.json"]
+
+[task]
+name = "dynamo/log-report"
+description = "Parse an Apache-style access log into a JSON summary report."
+
+[metadata]
+category = "data_processing_and_etl"
+subcategory = "text_processing"
+task_objective = ["analyze", "generate"]
+artifact_type = ["generated_output_artifact"]
+expert_time_estimate_hours = 0.3
+model_tested = "GPT-5.4"
+agent_tested = "Terminus-2"
+difficulty_explanation = "The task requires parsing Apache-style log records, identifying distinct clients, counting all non-empty request records, and determining the most frequently requested path."
+solution_explanation = "Read each non-empty log line, collect the client IP address, extract the HTTP request path, count path occurrences, and write the resulting summary as JSON."
+verification_explanation = "The verifier loads /app/report.json and checks its exact schema, value types, total request count, unique IP count, and most frequently requested path against the supplied access log."
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 120.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+allow_internet = false
+mcp_servers = []

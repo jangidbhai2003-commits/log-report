@@ -1,0 +1,14 @@
+Skipping image OS validation for hb__dynamo-log-report: docker inspect returned 1
+Failed to download artifact '/app/report.json' (best-effort)
+Traceback (most recent call last):
+  File "C:\Users\sharm\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\artifact_handler.py", line 195, in _download_artifact
+    await source_env.download_file(
+  File "C:\Users\sharm\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 609, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "C:\Users\sharm\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 48, in download_file
+    await self._env._run_docker_compose_command(
+  File "C:\Users\sharm\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 418, in _run_docker_compose_command
+    raise RuntimeError(
+RuntimeError: Docker compose command failed for environment dynamo/log-report. Command: docker compose --project-name log-report__q3rfwwi --project-directory C:\Users\sharm\Videos\log-report\environment -f C:\Users\sharm\AppData\Local\Temp\tmpzuvea4pd\log-report__q3RfWWi-docker-compose-resources.json -f C:\Users\sharm\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\sharm\AppData\Local\Temp\tmpnwnnlhns\docker-compose-mounts.json -f C:\Users\sharm\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-no-network.yaml cp main:/app/report.json jobs\2026-07-22__11-49-05\log-report__q3RfWWi\artifacts\report.json. Return code: 1. Stdout:  log-report__q3rfwwi-main-1 copy log-report__q3rfwwi-main-1:/app/report.json to jobs\2026-07-22__11-49-05\log-report__q3RfWWi\artifacts\report.json Copying
+Error response from daemon: Could not find the file /app/report.json in container d47d0ff7214a6ba9d6faffc223b88c0334749be8501d35e5ab47315de1e5bf9b
+. Stderr: None. 
